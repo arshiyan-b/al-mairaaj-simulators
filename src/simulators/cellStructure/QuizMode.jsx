@@ -43,12 +43,12 @@ export default function QuizMode({ level }) {
 
   if (finished) {
     return (
-      <div className="pointer-events-auto w-full rounded-2xl border border-slate-700 bg-slate-900/95 p-6 text-center shadow-2xl backdrop-blur-md sm:max-w-sm">
-        <Trophy className="mx-auto mb-3 h-8 w-8 text-amber-400" />
-        <h3 className="mb-1 text-lg font-bold text-white">
+      <div className="w-full rounded-2xl bg-black/20 p-6 text-center">
+        <Trophy className="mx-auto mb-3 h-8 w-8 text-marigold" />
+        <h3 className="mb-1 text-lg font-bold text-mist">
           {score} / {questions.length}
         </h3>
-        <p className="mb-4 text-sm text-slate-400">
+        <p className="mb-4 text-sm text-haze">
           {score === questions.length
             ? "Perfect score!"
             : score >= questions.length * 0.6
@@ -57,7 +57,7 @@ export default function QuizMode({ level }) {
         </p>
         <button
           onClick={restart}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-teal-500"
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-marigold px-3 py-2.5 text-sm font-medium text-[#0b2b2a] transition-colors hover:bg-[#ffc963]"
         >
           <RotateCcw className="h-4 w-4" /> Try Again
         </button>
@@ -66,27 +66,27 @@ export default function QuizMode({ level }) {
   }
 
   return (
-    <div className="pointer-events-auto w-full rounded-2xl border border-slate-700 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-md sm:max-w-sm">
-      <div className="mb-3 flex items-center justify-between font-mono text-[10.5px] tracking-wide text-teal-400">
+    <div className="w-full rounded-2xl bg-black/20 p-5">
+      <div className="mb-3 flex items-center justify-between text-xs text-[#7fdccf]">
         <span>
-          QUESTION {index + 1} OF {questions.length}
+          Question {index + 1} of {questions.length}
         </span>
-        <span>{level === "a-level" ? "A LEVEL" : "O LEVEL"}</span>
+        <span>{level === "a-level" ? "A Level" : "O Level"}</span>
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div key={index} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-          <h3 className="mb-3 text-sm font-semibold leading-snug text-white">{q.question}</h3>
+          <h3 className="mb-3 text-sm font-semibold leading-snug text-mist">{q.question}</h3>
 
           <div className="mb-3 space-y-2">
             {q.options.map((opt, i) => {
               const isCorrect = i === q.correct;
               const isPicked = i === picked;
-              let style = "border-slate-700 text-slate-300 hover:border-slate-500";
+              let style = "border-white/10 text-mist hover:border-white/40";
               if (picked !== null) {
-                if (isCorrect) style = "border-teal-600 bg-teal-950/40 text-teal-200";
-                else if (isPicked) style = "border-red-700 bg-red-950/30 text-red-300";
-                else style = "border-slate-800 text-slate-500";
+                if (isCorrect) style = "border-[#58c7ba] bg-[#58c7ba]/15 text-mist";
+                else if (isPicked) style = "border-coral bg-coral/15 text-mist";
+                else style = "border-white/10 text-haze";
               }
               return (
                 <button
@@ -96,8 +96,8 @@ export default function QuizMode({ level }) {
                   className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition ${style}`}
                 >
                   {opt}
-                  {picked !== null && isCorrect && <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-teal-400" />}
-                  {picked !== null && isPicked && !isCorrect && <XCircle className="h-4 w-4 flex-shrink-0 text-red-400" />}
+                  {picked !== null && isCorrect && <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[#7fdccf]" />}
+                  {picked !== null && isPicked && !isCorrect && <XCircle className="h-4 w-4 flex-shrink-0 text-coral" />}
                 </button>
               );
             })}
@@ -107,7 +107,7 @@ export default function QuizMode({ level }) {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="mb-3 text-xs leading-relaxed text-slate-400"
+              className="mb-3 text-sm leading-relaxed text-haze"
             >
               {q.explanation}
             </motion.p>
@@ -118,7 +118,7 @@ export default function QuizMode({ level }) {
       <button
         onClick={next}
         disabled={picked === null}
-        className="w-full rounded-lg bg-teal-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-teal-500 disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full rounded-lg bg-marigold px-3 py-2.5 text-sm font-medium text-[#0b2b2a] transition-colors hover:bg-[#ffc963] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {index < questions.length - 1 ? "Next Question" : "See Results"}
       </button>

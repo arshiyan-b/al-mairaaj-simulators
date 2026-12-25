@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
 import "./index.css";
@@ -9,7 +9,7 @@ import SIMULATORS from "./simulatorRegistry";
 
 function Loading() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 font-mono text-sm text-slate-400">
+    <div role="status" className="flex min-h-screen items-center justify-center text-sm text-haze">
       Loading simulator&hellip;
     </div>
   );
@@ -17,8 +17,17 @@ function Loading() {
 
 function SimulatorRoute() {
   const { uuid } = useParams();
-  const Component = SIMULATORS[uuid];
-  return Component ? <Component /> : <NotFound />;
+  const sim = SIMULATORS[uuid];
+
+  useEffect(() => {
+    if (!sim) return;
+    document.title = `${sim.title} | Al Mairaaj`;
+    return () => {
+      document.title = "Al Mairaaj Simulators";
+    };
+  }, [sim]);
+
+  return sim ? <sim.Component /> : <NotFound />;
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(

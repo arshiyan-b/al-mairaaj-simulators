@@ -19,12 +19,31 @@ WHERE slug = 'periodic-table';
 No changes are needed on the main app's code for this - it already treats
 `page_path` as an arbitrary URL and opens it in a new tab.
 
+`docs/publish-simulators.sql` publishes all four simulators and sets their links
+and thumbnails in one go.
+
 ## Adding a new simulator
 
-1. Create `src/pages/YourSimulator.jsx`.
-2. Register its route in `src/main.jsx`.
-3. Update the corresponding row's `page_path` in the main app's `simulators` table
-   once deployed.
+1. Create `src/pages/YourSimulator.jsx`. Use `SimCanvas` for 3D (it handles
+   device quality and missing WebGL) and the controls in `src/ui/controls.jsx`.
+2. Add a 16:9 thumbnail to `public/thumbs/`.
+3. Add an entry to `src/simulatorRegistry.js`. This creates the route and lists the
+   simulator on the home page.
+4. Point the matching row in the main app's `simulators` table at it.
+
+## Performance notes
+
+- `src/lib/quality.js` picks a quality level per device, and `SimCanvas` lowers the
+  resolution if frames run slow.
+- Planet surfaces are painted once on the GPU at load, not every frame.
+- Each organelle is one merged mesh, and the cell only redraws when something changes.
+- three.js is its own chunk, cached across simulators. The periodic table loads it only
+  when an element is opened.
+
+## Credits
+
+Earth day and night maps derive from NASA Visible Earth imagery (public domain), taken
+from the `three-globe` package. All other surfaces and models are generated in code.
 
 ## Local development
 

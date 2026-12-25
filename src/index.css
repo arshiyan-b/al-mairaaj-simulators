@@ -1,3 +1,42 @@
+@import "@fontsource-variable/lexend";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html, body { @apply bg-abyss text-mist font-sans antialiased; }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid theme("colors.marigold"); outline-offset: 2px; }
+}
+
+@layer components {
+  .panel { @apply rounded-2xl bg-[#07292a]/90 ring-1 ring-white/10 backdrop-blur-md; }
+  .btn { @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-marigold text-[#0b2b2a] hover:bg-[#ffc963]; }
+  .btn-quiet { @apply btn bg-white/10 text-mist hover:bg-white/20; }
+
+  .range { @apply h-6 w-full cursor-pointer appearance-none bg-transparent; }
+  .range::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 6px;
+    background: linear-gradient(to right, theme("colors.marigold") var(--fill), rgb(255 255 255 / .16) var(--fill));
+  }
+  .range::-moz-range-track { height: 6px; border-radius: 6px; background: rgb(255 255 255 / .16); }
+  .range::-moz-range-progress { height: 6px; border-radius: 6px; background: theme("colors.marigold"); }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none; height: 20px; width: 20px; margin-top: -7px; border-radius: 50%;
+    background: theme("colors.mist"); box-shadow: 0 0 0 5px rgb(242 180 65 / .25);
+  }
+  .range::-moz-range-thumb { height: 20px; width: 20px; border: 0; border-radius: 50%; background: theme("colors.mist"); }
+
+  .scene-label { @apply pointer-events-none select-none whitespace-nowrap text-xs font-medium text-mist; text-shadow: 0 1px 4px #000, 0 0 10px #000; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Used when a panel's content changes in response to a tap. */
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } }
+.reveal { animation: reveal .28s cubic-bezier(.2,.8,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
