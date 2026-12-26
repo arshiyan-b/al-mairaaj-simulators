@@ -23,11 +23,8 @@ export const radiusAt = (part) => R_START + part * (R_END - R_START);
 export const rpmAt = (part) => (60 * SPEED) / (2 * Math.PI * (radiusAt(part) / 1000));
 
 export const bitsOf = (char) => char.charCodeAt(0).toString(2).padStart(8, "0").slice(-8).split("").map(Number);
-/** Which stretches are pits: the surface switches at every 1, and stays the same for a 0. */
-export function levelsOf(bits) {
-  let pit = false;
-  return bits.map((b) => (b ? (pit = !pit) : pit));
-}
+/** Which stretches are pits, in the model taught at school: a land is a 1 and a pit is a 0. */
+export const levelsOf = (bits) => bits.map((b) => b === 0);
 
 export const LAYERS = [
   { id: "label", name: "Printed label", text: "Ink on the top. The laser never sees it." },

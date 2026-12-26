@@ -171,11 +171,11 @@ export default function OpticalStorage() {
           <Signal levels={levels} bit={bit} writing={writing} />
           <p className="mt-4 text-sm leading-relaxed">
             {writing
-              ? "On a recordable disc a stronger laser heats spots in a layer of dye. The burned marks reflect less light, so they work like pits. Read with the laser on low power, they give the same signal."
-              : "A land is the flat surface, and it reflects the laser straight back to the sensor. A pit scatters the light, so much less returns. Every change between pit and land is read as a 1, and no change is read as a 0."}
+              ? "On a recordable disc a stronger laser heats spots in a layer of dye. The burned marks reflect less light, so they work like pits and are read as 0s. The places left unburned are read as 1s."
+              : "A land is the flat surface. It reflects the laser straight back to the sensor, and is read as a 1. A pit scatters the light, so much less returns, and it is read as a 0."}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-haze">
-            Some textbooks use a simpler model, where a land is a 1 and a pit is a 0. Real discs also add extra bits, so that 1s are never too close together and errors can be corrected. {char} is {char.charCodeAt(0)} in ASCII.
+            This is the model used at school. Inside a real drive, a 1 is a change between pit and land, and extra bits are added so that errors can be corrected. {char} is {char.charCodeAt(0)} in ASCII.
           </p>
         </>
       )}
