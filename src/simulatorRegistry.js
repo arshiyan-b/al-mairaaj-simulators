@@ -42,6 +42,30 @@ export const SIMULATOR_LIST = [
     thumb: "/thumbs/pendulum.webp",
     Component: lazy(() => import("./pages/Pendulum")),
   },
+  {
+    uuid: "8ad04ab7-aba8-445d-87d5-3dcefe8e0ac9",
+    title: "Hard Disk Drive",
+    subject: "Computer Science",
+    blurb: "Take a drive apart, then watch it find, read and write data.",
+    thumb: "/thumbs/hard-disk.webp",
+    Component: lazy(() => import("./pages/HardDisk")),
+  },
+  {
+    uuid: "77793358-669c-4b60-9045-b710924dc65b",
+    title: "Convex and Concave Lenses",
+    subject: "Physics",
+    blurb: "Move an object, see its image form, and correct eyesight.",
+    thumb: "/thumbs/lenses.webp",
+    Component: lazy(() => import("./pages/Lenses")),
+  },
+  {
+    uuid: "72e05cf1-31f4-4271-a00d-58f9947b7f7c",
+    title: "Prism",
+    subject: "Physics",
+    blurb: "Split white light into colours, then join them back together.",
+    thumb: "/thumbs/prism.webp",
+    Component: lazy(() => import("./pages/Prism")),
+  },
 ];
 
 const SIMULATORS = Object.fromEntries(SIMULATOR_LIST.map((s) => [s.uuid, s]));
