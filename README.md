@@ -19,7 +19,7 @@ WHERE slug = 'periodic-table';
 No changes are needed on the main app's code for this - it already treats
 `page_path` as an arbitrary URL and opens it in a new tab.
 
-`docs/publish-simulators.sql` publishes all four simulators and sets their links
+`docs/publish-simulators.sql` publishes the first four simulators and sets their links
 and thumbnails in one go.
 
 ## Adding a new simulator

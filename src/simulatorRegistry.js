@@ -51,6 +51,14 @@ export const SIMULATOR_LIST = [
     Component: lazy(() => import("./pages/HardDisk")),
   },
   {
+    uuid: "652b58ca-e660-4045-8cc7-b1d9ce55ce88",
+    title: "Optical Storage",
+    subject: "Computer Science",
+    blurb: "See how a laser reads CDs, DVDs and Blu-ray discs.",
+    thumb: "/thumbs/optical-storage.webp",
+    Component: lazy(() => import("./pages/OpticalStorage")),
+  },
+  {
     uuid: "77793358-669c-4b60-9045-b710924dc65b",
     title: "Convex and Concave Lenses",
     subject: "Physics",

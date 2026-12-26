@@ -15,6 +15,9 @@ function savedClass() {
   return BOARDS[0].classes[0].id;
 }
 
+// Points grouped under their chapter, in the order they were written.
+const chapters = (points) => [...new Set(points.map(([chapter]) => chapter))].map((c) => [c, points.filter((p) => p[0] === c)]);
+
 /** The "Syllabus" button beside every simulator's title, and its panel. */
 export default function Syllabus({ topic }) {
   const [open, setOpen] = useState(false);
@@ -69,21 +72,25 @@ function Panel({ topic, onClose }) {
         <Choice label="Class" options={board.classes} value={classId} onChange={pick} />
 
         <div key={classId} className="reveal mt-6" aria-live="polite">
-          <h3 className="text-lg font-semibold leading-snug">{board.name} {level.full ?? level.label} {subject}{code && ` (${code})`}</h3>
+          <h3 className="text-lg font-semibold leading-snug">{board.name} {level.full ?? level.label} {subject}</h3>
           {level.grades && <p className="text-sm text-haze">{level.grades}</p>}
+          <p className="mt-1 text-sm">{code ? <>Subject code <strong className="font-semibold text-marigold">{code}</strong></> : <span className="text-haze">AKUEB's syllabus doesn't give a subject code.</span>}</p>
 
           {none && <p className="mt-4 rounded-xl bg-white/5 p-4 text-sm leading-relaxed">{none}</p>}
-          {none && points.length > 0 && <h4 className="mt-5 text-sm font-semibold">Closest points</h4>}
-          {points.length > 0 && (
-            <ul className="mt-3 divide-y divide-white/10">
-              {points.map(([ref, text]) => (
-                <li key={ref} className="py-3">
-                  <span className="font-medium text-marigold">{ref}</span>
-                  <span className="mt-1 block text-sm leading-relaxed">{text}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          {none && points.length > 0 && <p className="mt-5 text-sm text-haze">Closest points</p>}
+          {chapters(points).map(([chapter, rows]) => (
+            <section key={chapter} className="mt-5">
+              <h4 className="text-sm font-semibold">{chapter}</h4>
+              <ul className="mt-1 divide-y divide-white/10">
+                {rows.map(([, ref, text]) => (
+                  <li key={ref} className="py-3">
+                    <span className="font-medium text-marigold">{ref}</span>
+                    <span className="mt-1 block text-sm leading-relaxed">{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
           {note && <p className="mt-3 text-sm leading-relaxed text-haze">{note}</p>}
         </div>
 

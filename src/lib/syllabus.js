@@ -1,23 +1,17 @@
 // Where each simulator's topic appears in every board and class we teach.
 //
 // `at` is keyed by class id (see BOARDS). Each class has `points`, a list of
-// [reference, what it covers], and may have:
+// [chapter, point numbers, what they cover], and may have:
 //   none: a sentence saying the topic isn't in that syllabus. Any points
 //         are then the closest related ones.
 //   note: something worth knowing beside the points.
 //
-// References come from the boards' own documents: AKU-EB syllabuses 2025,
-// Pearson 4PH1, 4SS0 (whose numbers 4BI1 and 4CH1 share), WPH and XCP01/YCP01,
-// and Cambridge 5054 (3.2), 9702 (7 and 8), 2210 and 9618.
-// TOPIC_LEVEL lists the rest, which still have to be compared with the
-// document. They only name the topic, never a single point.
-export const TOPIC_LEVEL = {
-  "caie-o": ["solar", "pendulum", "cell", "periodic"],
-  "caie-igcse": ["solar", "pendulum", "lenses", "prism", "cell", "periodic", "disk"],
-  "caie-a": ["solar", "pendulum", "cell", "periodic"],
-  "pearson-igcse": ["disk"],
-  "pearson-a": ["cell", "periodic"],
-};
+// Every number was read in the board's own document:
+//   Cambridge, exams 2026 to 2028: 5054, 5070, 5090, 2210, 0625, 0620, 0610, 0478
+//   Cambridge, exams 2025 to 2027: 9700, 9701, 9702. Exams 2026: 9618
+//   AKU-EB syllabuses 2025, SSC and HSSC
+//   Pearson International GCSE 4PH1, 4CP0, and 4SS0, whose numbers 4BI1 and
+//   4CH1 share. International A Level 2018 (sciences) and 2026 (computing)
 
 export const BOARDS = [
   { id: "caie", label: "CAIE", name: "Cambridge", classes: [
@@ -31,192 +25,281 @@ export const BOARDS = [
   ] },
   { id: "pearson", label: "Pearson", name: "Pearson Edexcel", classes: [
     { id: "pearson-igcse", label: "IGCSE", full: "International GCSE" },
-    { id: "pearson-a", label: "A Level", full: "International A Level" },
+    { id: "pearson-a", label: "International A Level" },
   ] },
 ];
 
-/** Subject codes; AKUEB doesn't use them. */
+/** Subject codes. AKUEB's syllabuses don't give any. */
 export const CODES = {
-  Physics: { "caie-o": "5054", "caie-igcse": "0625", "caie-a": "9702", "pearson-igcse": "4PH1", "pearson-a": "YPH11" },
-  Biology: { "caie-o": "5090", "caie-igcse": "0610", "caie-a": "9700", "pearson-igcse": "4BI1", "pearson-a": "YBI11" },
-  Chemistry: { "caie-o": "5070", "caie-igcse": "0620", "caie-a": "9701", "pearson-igcse": "4CH1", "pearson-a": "YCH11" },
-  "Computer Science": { "caie-o": "2210", "caie-igcse": "0478", "caie-a": "9618", "pearson-igcse": "4CP0", "pearson-a": "YCP01" },
+  Physics: { "caie-o": "5054", "caie-igcse": "0625", "caie-a": "9702", "pearson-igcse": "4PH1", "pearson-a": "XPH11 (AS), YPH11 (A Level)" },
+  Biology: { "caie-o": "5090", "caie-igcse": "0610", "caie-a": "9700", "pearson-igcse": "4BI1", "pearson-a": "XBI11 (AS), YBI11 (A Level)" },
+  Chemistry: { "caie-o": "5070", "caie-igcse": "0620", "caie-a": "9701", "pearson-igcse": "4CH1", "pearson-a": "XCH11 (AS), YCH11 (A Level)" },
+  "Computer Science": { "caie-o": "2210", "caie-igcse": "0478", "caie-a": "9618", "pearson-igcse": "4CP0", "pearson-a": "XCP01 (AS), YCP01 (A Level)" },
 };
 
-const EARTH_AND_SPACE = { points: [["6.1", "The Earth and the Solar System: the planets in order, their orbits around the Sun, and how gravity keeps them there."]] };
-const TIMING_SWINGS = { points: [["1.1", "Measuring: timing many swings of a pendulum to work out the time for one."]] };
-const PERIODIC_TOPICS = { points: [
-  ["2.2", "Atomic structure: protons, neutrons, electrons and shells."],
-  ["8", "The Periodic Table: groups, periods and trends, Group I, Group VII, transition elements and noble gases."],
-] };
+const HARDWARE = "Chapter 3: Hardware";
+const NO_BULLET_NUMBERS = "Cambridge doesn't number the bullets in this syllabus, so they are counted from the top of each section.";
+const NEW_IAL = "This syllabus is new, for teaching from September 2026.";
 
 export const SYLLABUS = {
   solar: { subject: "Physics", at: {
-    "caie-o": EARTH_AND_SPACE,
-    "caie-igcse": EARTH_AND_SPACE,
-    "caie-a": { points: [["13", "Gravitational fields: gravity as the force behind circular orbits, and how field strength falls with distance."]] },
-    ssc: { none: "The Solar System isn't in SSC Physics.", points: [["3.1.3, Grade IX", "Gravitational field strength, which is different on each planet."]] },
+    "caie-o": { points: [
+      ["Chapter 6: Space physics", "6.1.1, points 1 and 2", "The Earth's orbit, and average orbital speed as v = 2πr ÷ T."],
+      ["Chapter 6: Space physics", "6.1.2, point 1", "What the Solar System contains, with the eight planets in order."],
+      ["Chapter 6: Space physics", "6.1.2, points 2 and 3", "Comparing the planets from data, including gravity at the surface."],
+      ["Chapter 6: Space physics", "6.1.2, points 4 to 6", "The Sun's gravity keeps the planets in orbit, and planets further out move more slowly."],
+    ] },
+    "caie-igcse": { points: [
+      ["Chapter 6: Space physics", "6.1.1, Core points 1 to 3", "Day and night, the year and the month."],
+      ["Chapter 6: Space physics", "6.1.1, Supplement point 4", "Average orbital speed as v = 2πr ÷ T."],
+      ["Chapter 6: Space physics", "6.1.2, Core points 1 and 2", "The planets in order, and why the inner ones are rocky and the outer ones are gas."],
+      ["Chapter 6: Space physics", "6.1.2, Core points 5 and 6", "The Sun's gravity keeps the planets in orbit."],
+      ["Chapter 6: Space physics", "6.1.2, Supplement points 8 and 9", "Comparing planets from data. Planets further out move more slowly."],
+    ] },
+    "caie-a": { points: [
+      ["Topic 13: Gravitational fields", "13.2, points 2 and 3", "Newton's law of gravitation, and gravity as the force behind circular orbits."],
+      ["Topic 13: Gravitational fields", "13.2, point 4", "Geostationary satellites."],
+      ["Topic 13: Gravitational fields", "13.3, points 1 and 2", "Gravitational field strength with g = GM ÷ r²."],
+    ] },
+    ssc: { none: "The Solar System isn't in SSC Physics.", points: [["Topic 3: Dynamics (Grade IX)", "3.1.3", "Gravitational field strength, which is different on each planet."]] },
     hssc: { points: [
-      ["11.2.1 and 11.2.2, Grade XII", "Gravitational field strength, and finding it with g = GM ÷ r²."],
-      ["11.3.1, Grade XII", "Circular orbits in a gravitational field."],
-      ["11.3.2 and 11.3.3, Grade XII", "Geostationary satellites and how they move."],
+      ["Topic 11: Gravitation (Grade XII)", "11.2.1 and 11.2.2", "Gravitational field strength, and finding it with g = GM ÷ r²."],
+      ["Topic 11: Gravitation (Grade XII)", "11.3.1", "Circular orbits in a gravitational field."],
+      ["Topic 11: Gravitation (Grade XII)", "11.3.2 and 11.3.3", "Geostationary satellites and how they move."],
     ] },
     "pearson-igcse": { points: [
-      ["8.2", "Where the Solar System sits: a small part of the Milky Way."],
-      ["8.3", "Why gravity is stronger or weaker on other planets and the Moon."],
-      ["8.4 and 8.5", "Gravity as the cause of orbits, and how the orbits of planets, moons and comets differ."],
-      ["8.6", "Orbital speed from the radius and time period of an orbit."],
+      ["Section 8: Astrophysics", "8.2", "Where the Solar System sits: a small part of the Milky Way."],
+      ["Section 8: Astrophysics", "8.3", "Why gravity is stronger or weaker on other planets and the Moon."],
+      ["Section 8: Astrophysics", "8.4 and 8.5", "Gravity as the cause of orbits, and how the orbits of planets, moons and comets differ."],
+      ["Section 8: Astrophysics", "8.6", "Orbital speed from the radius and time period of an orbit."],
     ] },
     "pearson-a": { points: [
-      ["Unit 5, 155 to 157", "Gravitational field strength and Newton's law of gravitation."],
-      ["Unit 5, 160", "Using those laws to explain orbits."],
+      ["Unit 5, 5.6: Astrophysics and Cosmology", "Points 155 to 157", "Gravitational field strength and Newton's law of gravitation."],
+      ["Unit 5, 5.6: Astrophysics and Cosmology", "Point 160", "Using those laws to explain orbits."],
     ] },
   } },
 
   pendulum: { subject: "Physics", at: {
-    "caie-o": TIMING_SWINGS,
-    "caie-igcse": TIMING_SWINGS,
-    "caie-a": { points: [
-      ["17.1 and 17.2", "Simple harmonic motion, and the energy changes during a swing."],
-      ["17.3", "Damping. Turn up the air resistance to see it."],
+    "caie-o": { points: [["Chapter 1: Motion, forces and energy", "1.1, point 4", "Timing many swings of a pendulum to work out the time for one."]] },
+    "caie-igcse": { points: [["Chapter 1: Motion, forces and energy", "1.1, Core point 3", "Timing many swings of a pendulum to work out the time for one."]] },
+    "caie-a": { note: "This syllabus doesn't name the simple pendulum. For small swings it is an example of simple harmonic motion.", points: [
+      ["Topic 17: Oscillations", "17.1, points 1 to 3", "Amplitude, period and frequency, and the condition for simple harmonic motion."],
+      ["Topic 17: Oscillations", "17.1, point 5", "Graphs of displacement, velocity and acceleration."],
+      ["Topic 17: Oscillations", "17.2, points 1 and 2", "How kinetic and potential energy change during a swing."],
+      ["Topic 17: Oscillations", "17.3, points 1 and 2", "Damping. Turn up the air resistance to see it."],
     ] },
     ssc: { points: [
-      ["11.1.1, Grade X", "Amplitude, frequency and time period."],
-      ["11.1.2, Grade X", "What the time period of a pendulum depends on."],
-      ["11.1.3, Grade X", "Working out the time period in problems."],
+      ["Topic 11: Wave Motion (Grade X)", "11.1.1", "Amplitude, frequency and time period."],
+      ["Topic 11: Wave Motion (Grade X)", "11.1.2", "What the time period of a pendulum depends on."],
+      ["Topic 11: Wave Motion (Grade X)", "11.1.3", "Working out the time period in problems."],
     ] },
     hssc: { points: [
-      ["7.4.1, Grade XI", "Why a pendulum's swing is simple harmonic motion."],
-      ["7.4.2 and 7.4.3, Grade XI", "Deriving the time period formula and using it."],
-      ["7.5.3, Grade XI", "Kinetic and potential energy during a swing."],
-      ["7.8.1 and 7.8.3, Grade XI", "Damped swings and their graphs."],
+      ["Topic 7: Oscillations (Grade XI)", "7.4.1", "Why a pendulum's swing is simple harmonic motion."],
+      ["Topic 7: Oscillations (Grade XI)", "7.4.2 and 7.4.3", "Deriving the time period formula and using it."],
+      ["Topic 7: Oscillations (Grade XI)", "7.5.3", "Kinetic and potential energy during a swing."],
+      ["Topic 7: Oscillations (Grade XI)", "7.8.1 and 7.8.3", "Damped swings and their graphs."],
     ] },
-    "pearson-igcse": { none: "Pendulums aren't in this syllabus.", points: [["3.3 and 3.6", "Time period and frequency, taught through waves. A pendulum is a simple way to see both."]] },
+    "pearson-igcse": { none: "Pendulums aren't in this syllabus.", points: [["Section 3: Waves", "3.3 and 3.6", "Time period and frequency, taught through waves. A pendulum is a simple way to see both."]] },
     "pearson-a": { points: [
-      ["Unit 5, 143 and 144", "The condition for simple harmonic motion, and its equations."],
-      ["Unit 5, 145", "The time period of a simple pendulum, T = 2π√(l ÷ g)."],
-      ["Unit 5, 150", "Damping, and where the energy goes."],
+      ["Unit 5, 5.5: Oscillations", "Points 143 and 144", "The condition for simple harmonic motion, and its equations."],
+      ["Unit 5, 5.5: Oscillations", "Point 145", "The time period of a simple pendulum, T = 2π√(l ÷ g)."],
+      ["Unit 5, 5.5: Oscillations", "Point 150", "Damping, and where the energy goes."],
     ] },
   } },
 
   lenses: { subject: "Physics", at: {
     "caie-o": { note: "You find images by drawing ray diagrams. The lens formula isn't in this syllabus.", points: [
-      ["3.2.3, points 1 and 2", "What converging and diverging lenses do to a parallel beam. Focal length, principal axis and principal focus."],
-      ["3.2.3, points 3 to 5", "Ray diagrams for real and virtual images, linear magnification, and the magnifying glass."],
-      ["3.2.3, points 6 and 7", "Normal, short-sighted and long-sighted eyes, and correcting them with lenses."],
+      ["Chapter 3: Waves", "3.2.3, points 1 and 2", "What converging and diverging lenses do to a parallel beam. Focal length, principal axis and principal focus."],
+      ["Chapter 3: Waves", "3.2.3, points 3 to 5", "Ray diagrams for real and virtual images, linear magnification, and the magnifying glass."],
+      ["Chapter 3: Waves", "3.2.3, points 6 and 7", "Normal, short-sighted and long-sighted eyes, and correcting them with lenses."],
     ] },
-    "caie-igcse": { points: [["3.2.3", "Thin lenses: focal length, ray diagrams, real and virtual images, and correcting eyesight."]] },
+    "caie-igcse": { points: [
+      ["Chapter 3: Waves", "3.2.3, Core points 1 and 2", "What converging and diverging lenses do to a parallel beam, with focal length and principal focus."],
+      ["Chapter 3: Waves", "3.2.3, Core points 3 to 5", "Ray diagrams for real images, and describing an image: its size, which way up it is, and real or virtual."],
+      ["Chapter 3: Waves", "3.2.3, Supplement points 6 and 7", "Ray diagrams for virtual images, and the magnifying glass."],
+      ["Chapter 3: Waves", "3.2.3, Supplement point 8", "Correcting short and long sight with lenses."],
+    ] },
     "caie-a": { none: "Lenses aren't in this syllabus.", points: [] },
     ssc: { points: [
-      ["13.5.1, Grade X", "What each kind of lens does to a parallel beam."],
-      ["13.5.2 and 13.5.3, Grade X", "Images for objects at different distances, and telling real from virtual."],
-      ["13.5.4, Grade X", "Finding the image with the lens formula."],
-      ["13.7.2, Grade X", "One lens as a magnifying glass."],
-      ["13.8.1 to 13.8.3, Grade X", "Short and long sight, and the lenses that correct them."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.5.1", "What each kind of lens does to a parallel beam."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.5.2 and 13.5.3", "Images for objects at different distances, and telling real from virtual."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.5.4", "Finding the image with the lens formula."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.7.2", "One lens as a magnifying glass."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.8.1 to 13.8.3", "Short and long sight, and the lenses that correct them."],
     ] },
-    hssc: { none: "Lenses aren't in HSSC Physics. They are taught in SSC, Grade X.", points: [] },
-    "pearson-igcse": { none: "Lenses aren't in this syllabus.", points: [["3.16", "Drawing rays as they refract, which is what happens at each surface of a lens."]] },
-    "pearson-a": { none: "Lenses aren't in this syllabus.", points: [["Unit 2, 45", "The law of refraction, which is what makes a lens bend light."]] },
+    hssc: { none: "Lenses aren't in HSSC Physics. They are taught in SSC, Grade X, Topic 13.", points: [] },
+    "pearson-igcse": { none: "Lenses aren't in this syllabus.", points: [["Section 3: Waves", "3.16", "Drawing rays as they refract, which is what happens at each surface of a lens."]] },
+    "pearson-a": { none: "Lenses aren't in this syllabus.", points: [["Unit 2, 2.3: Waves", "Point 45", "The law of refraction, which is what makes a lens bend light."]] },
   } },
 
   prism: { subject: "Physics", at: {
     "caie-o": { points: [
-      ["3.2.4", "Dispersion of white light by a glass prism, and the seven colours in order of frequency and wavelength."],
-      ["3.2.2", "Refraction, refractive index as sin i ÷ sin r, critical angle, total internal reflection, and n = 1 ÷ sin c."],
+      ["Chapter 3: Waves", "3.2.4, points 1 and 2", "Dispersion of white light by a glass prism, and the seven colours in order of frequency and wavelength."],
+      ["Chapter 3: Waves", "3.2.2, points 1 and 2", "The angles of incidence and refraction, and refractive index as sin i ÷ sin r."],
+      ["Chapter 3: Waves", "3.2.2, points 4 and 5", "The critical angle, total internal reflection, and n = 1 ÷ sin c."],
     ] },
     "caie-igcse": { points: [
-      ["3.2.4", "Dispersion: how a prism splits white light into seven colours."],
-      ["3.2.2", "Refraction, refractive index, critical angle and total internal reflection."],
+      ["Chapter 3: Waves", "3.2.4, Core points 1 and 2", "Dispersion by a glass prism, and the seven colours in order."],
+      ["Chapter 3: Waves", "3.2.4, Supplement point 3", "Light of one frequency is monochromatic. Choose One colour to see it."],
+      ["Chapter 3: Waves", "3.2.2, Core points 4 and 5", "The critical angle and total internal reflection."],
+      ["Chapter 3: Waves", "3.2.2, Supplement points 6 to 8", "Refractive index, n = sin i ÷ sin r, and n = 1 ÷ sin c."],
     ] },
     "caie-a": { none: "Prisms and refraction aren't in this syllabus.", points: [
-      ["7.4", "Visible light covers wavelengths of about 400 to 700 nm in free space."],
-      ["8.4", "Splitting light with a diffraction grating instead."],
+      ["Topic 7: Waves", "7.4, point 3", "Visible light covers wavelengths of about 400 to 700 nm in free space."],
+      ["Topic 8: Superposition", "8.4, points 1 and 2", "Splitting light with a diffraction grating instead."],
     ] },
     ssc: { points: [
-      ["13.2.1 to 13.2.3, Grade X", "Refraction, its laws, and refractive index problems."],
-      ["13.2.5, Grade X", "The path of light through a glass prism."],
-      ["13.3.1 and 13.3.3, Grade X", "Dispersion, and the seven colours in order."],
-      ["13.4.1 to 13.4.4, Grade X", "Total internal reflection and the critical angle."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.2.1 to 13.2.3", "Refraction, its laws, and refractive index problems."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.2.5", "The path of light through a glass prism."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.3.1 and 13.3.3", "Dispersion, and the seven colours in order."],
+      ["Topic 13: Geometrical Optics (Grade X)", "13.4.1 to 13.4.4", "Total internal reflection and the critical angle."],
     ] },
-    hssc: { none: "Prisms and refraction aren't in HSSC Physics. They are taught in SSC, Grade X.", points: [["9.4.2, Grade XI", "Splitting light with a diffraction grating instead."]] },
+    hssc: { none: "Prisms and refraction aren't in HSSC Physics. They are taught in SSC, Grade X, Topic 13.", points: [["Topic 9: Physical Optics (Grade XI)", "9.4.2", "Splitting light with a diffraction grating instead."]] },
     "pearson-igcse": { note: "The word dispersion isn't in this syllabus, but the order of the colours is.", points: [
-      ["3.11", "The visible colours in order of wavelength and frequency."],
-      ["3.17", "The practical on refraction, which uses triangular prisms."],
-      ["3.18 and 3.19", "Refractive index from sin i and sin r, and measuring it for glass."],
-      ["3.20 to 3.22", "Total internal reflection in prisms, and the critical angle."],
+      ["Section 3: Waves", "3.11", "The visible colours in order of wavelength and frequency."],
+      ["Section 3: Waves", "3.17", "The practical on refraction, which uses triangular prisms."],
+      ["Section 3: Waves", "3.18 and 3.19", "Refractive index from sin i and sin r, and measuring it for glass."],
+      ["Section 3: Waves", "3.20 to 3.22", "Total internal reflection in prisms, and the critical angle."],
     ] },
     "pearson-a": { note: "Prisms and dispersion aren't named in this syllabus.", points: [
-      ["Unit 2, 45", "The law of refraction, and refractive index as n = c ÷ v."],
-      ["Unit 2, 46 and 47", "The critical angle, and predicting total internal reflection."],
-      ["Unit 2, 48", "Measuring the refractive index of a solid."],
+      ["Unit 2, 2.3: Waves", "Point 45", "The law of refraction, and refractive index as n = c ÷ v."],
+      ["Unit 2, 2.3: Waves", "Points 46 and 47", "The critical angle, and predicting total internal reflection."],
+      ["Unit 2, 2.3: Waves", "Point 48", "Measuring the refractive index of a solid."],
     ] },
   } },
 
   cell: { subject: "Biology", at: {
-    "caie-o": { points: [["1.1", "Cell structure: the parts of plant and animal cells and what each one does."]] },
-    "caie-igcse": { points: [["2.1", "Cell structure: the parts of plant, animal and bacterial cells and what each one does."]] },
+    "caie-o": { points: [
+      ["Chapter 1: Cells", "1.1, point 3", "The parts of an animal cell."],
+      ["Chapter 1: Cells", "1.1, point 4", "The parts of a plant cell."],
+      ["Chapter 1: Cells", "1.1, point 6", "What each part does."],
+    ] },
+    "caie-igcse": { points: [
+      ["Chapter 2: Organisation of the organism", "2.1, Core point 1", "Comparing plant and animal cells."],
+      ["Chapter 2: Organisation of the organism", "2.1, Core points 3 and 4", "Recognising each part, and what it does."],
+    ] },
     "caie-a": { note: "Switch the simulator to A Level to see the extra organelles.", points: [
-      ["1.1", "The microscope in cell studies: magnification and resolution."],
-      ["1.2", "Cells as the basic units of living organisms: organelles and their functions, in plant and animal cells."],
+      ["Topic 1: Cell structure", "1.2, point 1", "Recognising the organelles, and their structure and function."],
+      ["Topic 1: Cell structure", "1.2, point 3", "Comparing typical plant and animal cells."],
+      ["Topic 1: Cell structure", "1.1, point 5", "Resolution and magnification in light and electron microscopes."],
     ] },
     ssc: { note: "SSC includes organelles that the simulator shows under A Level, so switch it to A Level.", points: [
-      ["4.2.1, Grade IX", "The structure and job of each organelle."],
-      ["4.2.2, Grade IX", "Comparing plant with animal cells, and prokaryotic with eukaryotic cells."],
-      ["4.2.3, Grade IX", "What happens to a cell when an organelle stops working properly."],
+      ["Topic 4: Cells and Tissues (Grade IX)", "4.2.1", "The structure and job of each organelle."],
+      ["Topic 4: Cells and Tissues (Grade IX)", "4.2.2", "Comparing plant with animal cells, and prokaryotic with eukaryotic cells."],
+      ["Topic 4: Cells and Tissues (Grade IX)", "4.2.3", "What happens to a cell when an organelle stops working properly."],
     ] },
     hssc: { note: "Switch the simulator to A Level to see the extra organelles.", points: [
-      ["3.3.2, Grade XI", "The structure, make-up and job of each organelle."],
-      ["3.3.3, Grade XI", "Comparing animal and plant cells."],
-      ["3.3.4 and 3.3.5, Grade XI", "How organelles work together, and what happens when one fails."],
+      ["Topic 3: The Cell (Grade XI)", "3.3.2", "The structure, make-up and job of each organelle."],
+      ["Topic 3: The Cell (Grade XI)", "3.3.3", "Comparing animal and plant cells."],
+      ["Topic 3: The Cell (Grade XI)", "3.3.4 and 3.3.5", "How organelles work together, and what happens when one fails."],
     ] },
     "pearson-igcse": { points: [
-      ["2.2 and 2.3", "The parts of a cell and the job each one does."],
-      ["2.4", "How plant and animal cells are alike and different."],
+      ["Section 2(b): Cell structure", "2.2 and 2.3", "The parts of a cell and the job each one does."],
+      ["Section 2(b): Cell structure", "2.4", "How plant and animal cells are alike and different."],
     ] },
-    "pearson-a": { note: "Switch the simulator to A Level to see the extra organelles.", points: [["Unit 2, Topic 3", "Cell structure: organelles and their functions."]] },
+    "pearson-a": { note: "Switch the simulator to A Level to see the extra organelles.", points: [
+      ["Unit 2, Topic 3: Cell Structure, Reproduction and Development", "3.3 (i) and (ii)", "The organelles of eukaryotic cells and what they do."],
+      ["Unit 2, Topic 3: Cell Structure, Reproduction and Development", "3.4", "How the rough endoplasmic reticulum and Golgi apparatus move proteins."],
+      ["Unit 2, Topic 4: Plant Structure and Function, Biodiversity and Conservation", "4.1 (i) and (ii)", "The parts found in plant cells, compared with animal cells."],
+    ] },
   } },
 
   periodic: { subject: "Chemistry", at: {
-    "caie-o": PERIODIC_TOPICS,
-    "caie-igcse": PERIODIC_TOPICS,
+    "caie-o": { points: [
+      ["Chapter 2: Atoms, elements and compounds", "2.2, points 1 to 4", "Protons, neutrons and electrons, proton number and mass number."],
+      ["Chapter 2: Atoms, elements and compounds", "2.2, points 5 and 6", "Electron shells for the first 20 elements, and how they give the group and period."],
+      ["Chapter 8: The Periodic Table", "8.1, points 1 to 5", "How the elements are arranged, and predicting properties from position."],
+      ["Chapter 8: The Periodic Table", "8.2, point 1", "Group I, the alkali metals."],
+      ["Chapter 8: The Periodic Table", "8.3, points 1 and 2", "Group VII, the halogens."],
+      ["Chapter 8: The Periodic Table", "8.4, points 1 to 3, and 8.5, points 1 and 2", "Transition elements and noble gases."],
+    ] },
+    "caie-igcse": { points: [
+      ["Chapter 2: Atoms, elements and compounds", "2.2, Core points 1 to 4", "Protons, neutrons and electrons, proton number and mass number."],
+      ["Chapter 2: Atoms, elements and compounds", "2.2, Core points 5 and 6", "Electron shells for the first 20 elements, and how they give the group and period."],
+      ["Chapter 8: The Periodic Table", "8.1, Core points 1 to 5", "How the elements are arranged, and predicting properties from position."],
+      ["Chapter 8: The Periodic Table", "8.2, Core point 1", "Group I, the alkali metals."],
+      ["Chapter 8: The Periodic Table", "8.3, Core points 1 and 2", "Group VII, the halogens."],
+      ["Chapter 8: The Periodic Table", "8.4, Core point 1, and 8.5, Core point 1", "Transition elements and noble gases."],
+    ] },
     "caie-a": { points: [
-      ["1", "Atomic structure: sub-shells, electronic configurations and ionisation energy."],
-      ["9", "Periodicity across the Periodic Table."],
-      ["10, 11 and 28", "Group 2, Group 17 and the transition elements."],
+      ["Topic 1: Atomic structure", "1.1, points 1 to 3", "Protons, neutrons and electrons, atomic number and mass number."],
+      ["Topic 1: Atomic structure", "1.3, points 1 to 6", "Shells, sub-shells and orbitals, and writing electronic configurations."],
+      ["Topic 1: Atomic structure", "1.1, point 7, and 1.4, point 3", "Trends in atomic radius and first ionisation energy."],
+      ["Topic 9: The Periodic Table: chemical periodicity", "9.1, points 1 and 2", "How physical properties change across Period 3."],
+      ["Topic 9: The Periodic Table: chemical periodicity", "9.3, points 1 and 2", "Predicting an element's properties from its group, and its place from its properties."],
+      ["Topic 28: Chemistry of transition elements", "28.1, point 1", "What a transition element is."],
     ] },
     ssc: { points: [
-      ["3.1.1 to 3.1.4, Grade IX", "Protons, neutrons and electrons, and drawing the first 20 atoms."],
-      ["3.5.1, Grade IX", "Electron shells and sub-shells for the first 20 elements."],
-      ["4.1.2 to 4.1.5, Grade IX", "Groups, periods, families, and the s, p, d and f blocks."],
-      ["4.3.1 to 4.3.6, Grade IX", "Alkali metals, alkaline earth metals, halogens, noble gases and transition metals."],
+      ["Topic 3: Atomic Structure (Grade IX)", "3.1.1 to 3.1.4", "Protons, neutrons and electrons, and drawing the first 20 atoms."],
+      ["Topic 3: Atomic Structure (Grade IX)", "3.5.1", "Electron shells and sub-shells for the first 20 elements."],
+      ["Topic 4: Periodic Table and Periodicity (Grade IX)", "4.1.2 to 4.1.5", "Groups, periods, families, and the s, p, d and f blocks."],
+      ["Topic 4: Periodic Table and Periodicity (Grade IX)", "4.3.1 to 4.3.6", "Alkali metals, alkaline earth metals, halogens, noble gases and transition metals."],
     ] },
     hssc: { points: [
-      ["2.8.1 to 2.8.3, Grade XI", "The rules for filling orbitals, and writing electronic configurations."],
-      ["11.1.1 and 11.1.2, Grade XII", "The s, p, d and f blocks, and finding an element's place from its configuration."],
-      ["11.1.3, Grade XII", "Periodic trends and their exceptions."],
-      ["12.1.1 and 12.1.2, Grade XII", "Configurations of the transition metals, with chromium and copper as exceptions."],
+      ["Topic 2: Atomic Structure (Grade XI)", "2.8.1 to 2.8.3", "The rules for filling orbitals, and writing electronic configurations."],
+      ["Topic 11: s- and p-Block Elements (Grade XII)", "11.1.1 and 11.1.2", "The s, p, d and f blocks, and finding an element's place from its configuration."],
+      ["Topic 11: s- and p-Block Elements (Grade XII)", "11.1.3", "Periodic trends and their exceptions."],
+      ["Topic 12: Transition Metals (Grade XII)", "12.1.1 and 12.1.2", "Configurations of the transition metals, with chromium and copper as exceptions."],
     ] },
     "pearson-igcse": { points: [
-      ["1.14 to 1.17", "Atoms, sub-atomic particles, isotopes and relative atomic mass."],
-      ["1.18", "How the table is arranged by atomic number into groups and periods."],
-      ["1.21", "Telling metals from non-metals by their position."],
+      ["Section 1(c): Atomic structure", "1.14 to 1.17", "Atoms, sub-atomic particles, isotopes and relative atomic mass."],
+      ["Section 1(d): The Periodic Table", "1.18", "How the table is arranged by atomic number into groups and periods."],
+      ["Section 1(d): The Periodic Table", "1.21", "Telling metals from non-metals by their position."],
     ] },
-    "pearson-a": { points: [["Unit 1, Topic 2", "Atomic structure and the Periodic Table: configurations, blocks and periodic trends."]] },
+    "pearson-a": { points: [
+      ["Unit 1, Topic 2: Atomic Structure and the Periodic Table", "2.1 to 2.4", "Protons, neutrons and electrons, atomic number and mass number."],
+      ["Unit 1, Topic 2: Atomic Structure and the Periodic Table", "2.13 to 2.15", "Filling orbitals, and electronic configurations from hydrogen to krypton."],
+      ["Unit 1, Topic 2: Atomic Structure and the Periodic Table", "2.16", "The s, p and d blocks."],
+      ["Unit 1, Topic 2: Atomic Structure and the Periodic Table", "2.17 and 2.18", "Periodic trends in melting point, boiling point and ionisation energy."],
+    ] },
   } },
 
   disk: { subject: "Computer Science", at: {
-    "caie-o": { points: [["3.3", "Secondary storage. How magnetic storage works: platters divided into tracks and sectors, with data read and written using electromagnets."]] },
-    "caie-igcse": { points: [["3.3", "Data storage: how magnetic storage works, compared with optical and solid state."]] },
-    "caie-a": { points: [
-      ["3.1", "The principal operations of a magnetic hard disk, and the need for secondary storage."],
-      ["5.1", "Utility software, including defragmentation. See the Files tab."],
+    "caie-o": { note: "Defragmentation isn't in this syllabus, so the Files tab is extra.", points: [
+      [HARDWARE, "3.3, point 2", "What secondary storage is, and why it is needed."],
+      [HARDWARE, "3.3, point 3", "How magnetic storage works: platters divided into tracks and sectors, with data read and written using electromagnets."],
+    ] },
+    "caie-igcse": { note: "Defragmentation isn't in this syllabus, so the Files tab is extra.", points: [
+      [HARDWARE, "3.3, point 2", "What secondary storage is, and why it is needed."],
+      [HARDWARE, "3.3, point 3", "How magnetic storage works: platters divided into tracks and sectors, with data read and written using electromagnets."],
+    ] },
+    "caie-a": { note: NO_BULLET_NUMBERS, points: [
+      [HARDWARE, "3.1, bullet 1", "Why a computer needs secondary storage."],
+      [HARDWARE, "3.1, bullet 3", "The principal operations of a magnetic hard disk."],
+      ["Chapter 5: System software", "5.1, bullet 3", "Utility software, including defragmentation. See the Files tab."],
     ] },
     ssc: { note: "Tracks, sectors and defragmentation aren't named in this syllabus.", points: [
-      ["1.2.3, Grade IX", "Storage devices compared by cost, capacity, access time and technology, with the hard disk as the magnetic example."],
-      ["1.5.1, Grade IX", "Utility programs as a kind of system software."],
+      ["Topic 1: The Computer System (Grade IX)", "1.2.3", "Storage devices compared by cost, capacity, access time and technology, with the hard disk as the magnetic example."],
+      ["Topic 1: The Computer System (Grade IX)", "1.5.1 (c)", "Utility programs as a kind of system software."],
     ] },
-    hssc: { none: "Hard disks aren't in HSSC Computer Science. They are taught in SSC, Grade IX.", points: [["11.8.1, Grade XII", "Why programs need to read from and write to a disk, taught with Python files."]] },
-    "pearson-igcse": { points: [["Computers topic, hardware", "Secondary storage, and how data is stored on magnetic, optical and solid state devices."]] },
-    "pearson-a": { note: "This syllabus is new, for teaching from September 2026. It doesn't name hard disks.", points: [["Unit 1, 1.1.6", "The memory hierarchy, with secondary storage for keeping data long term."]] },
+    hssc: { none: "Hard disks aren't in HSSC Computer Science. They are taught in SSC, Grade IX, point 1.2.3.", points: [["Topic 11: Programming Fundamentals (Grade XII)", "11.8.1", "Why programs need to read from and write to a disk, taught with Python files."]] },
+    "pearson-igcse": { points: [
+      ["Topic 4: Computers", "4.2.1", "Secondary storage as one of the hardware components of a computer."],
+      ["Topic 4: Computers", "4.2.5", "How data is stored on magnetic devices."],
+      ["Topic 4: Computers", "4.4.2", "Utility software, including defragmentation. See the Files tab."],
+    ] },
+    "pearson-a": { note: `${NEW_IAL} It doesn't name hard disks.`, points: [["Unit 1, Topic 1: Computer systems", "1.1.6 (d)", "The memory hierarchy, with secondary storage for keeping data long term."]] },
+  } },
+
+  optical: { subject: "Computer Science", at: {
+    "caie-o": { points: [
+      [HARDWARE, "3.3, point 2", "What secondary storage is, and why it is needed."],
+      [HARDWARE, "3.3, point 3", "How optical storage works: lasers create and read pits and lands. CD, DVD and Blu-ray are the examples."],
+    ] },
+    "caie-igcse": { points: [
+      [HARDWARE, "3.3, point 2", "What secondary storage is, and why it is needed."],
+      [HARDWARE, "3.3, point 3", "How optical storage works: lasers create and read pits and lands. CD, DVD and Blu-ray are the examples."],
+    ] },
+    "caie-a": { note: NO_BULLET_NUMBERS, points: [
+      [HARDWARE, "3.1, bullet 1", "Why a computer needs secondary storage, including removable storage."],
+      [HARDWARE, "3.1, bullet 3", "The principal operations of an optical disc reader and writer."],
+    ] },
+    ssc: { note: "Pits, lands and types of disc aren't named in this syllabus.", points: [["Topic 1: The Computer System (Grade IX)", "1.2.3", "Storage devices compared by cost, capacity, access time and technology. Optical is one of the technologies."]] },
+    hssc: { none: "Optical storage isn't in HSSC Computer Science. It is taught in SSC, Grade IX, point 1.2.3.", points: [] },
+    "pearson-igcse": { points: [
+      ["Topic 4: Computers", "4.2.1", "Secondary storage as one of the hardware components of a computer."],
+      ["Topic 4: Computers", "4.2.5", "How data is stored on optical devices."],
+    ] },
+    "pearson-a": { note: `${NEW_IAL} It doesn't name optical discs.`, points: [["Unit 1, Topic 1: Computer systems", "1.1.6 (d)", "The memory hierarchy, with secondary storage for keeping data long term."]] },
   } },
 };
