@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
+import Syllabus from "./Syllabus";
 
-export function Title({ children, className = "" }) {
+/** Every simulator's heading. `syllabus` is its key in lib/syllabus.js. */
+export function Title({ children, syllabus, className = "" }) {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <Link
@@ -13,7 +15,8 @@ export function Title({ children, className = "" }) {
       >
         <ChevronLeft className="h-5 w-5" />
       </Link>
-      <h1 className="text-xl font-semibold leading-tight sm:text-2xl">{children}</h1>
+      <h1 className="min-w-0 text-xl font-semibold leading-tight sm:text-2xl">{children}</h1>
+      <Syllabus topic={syllabus} />
     </div>
   );
 }

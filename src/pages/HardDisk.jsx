@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, PenLine, Play } from "lucide-react";
 import SimCanvas from "../ui/SimCanvas";
 import LabPage, { Facts } from "../ui/LabPage";
-import Syllabus from "../ui/Syllabus";
 import { Segmented, Slider } from "../ui/controls";
 import Scene from "../simulators/hardDisk/Scene";
 import Magnetism, { bitsOf } from "../simulators/hardDisk/Magnetism";
@@ -17,12 +16,6 @@ const MODES = [
 ];
 const VIEWS = [{ id: "closed", label: "Closed" }, { id: "open", label: "Open" }, { id: "spread", label: "Taken apart" }];
 const SPEEDS = [{ id: 5400, label: "5,400" }, { id: 7200, label: "7,200" }, { id: 15000, label: "15,000" }];
-
-const SYLLABUS = [
-  { level: "O Level", code: "2210", ref: "3.3", text: "Secondary storage. How magnetic storage works: platters divided into tracks and sectors, with data read and written using electromagnets." },
-  { level: "AS Level", code: "9618", ref: "3.1", text: "The principal operations of a magnetic hard disk, and the need for secondary storage." },
-  { level: "AS Level", code: "9618", ref: "5.1", text: "Utility software, including defragmentation. See the Files tab." },
-];
 
 const STEPS = [
   { id: "seek", title: "Seek", text: "The arm moves the heads to the right track." },
@@ -138,6 +131,7 @@ export default function HardDisk() {
 
   return (
     <LabPage
+      syllabus="disk"
       title="Hard Disk Drive"
       hint={{ parts: "Tap a part to see what it does. Drag to look around.", access: "Tap any sector on the platter to read it.", bits: "One track, magnified thousands of times.", files: "" }[mode]}
       scene={
@@ -236,8 +230,6 @@ export default function HardDisk() {
       )}
 
       {mode === "files" && <Files drive={drive} />}
-
-      <Syllabus items={SYLLABUS} />
     </LabPage>
   );
 }

@@ -55,7 +55,7 @@ export default function Pendulum() {
           />
         </SimCanvas>
         <div className="pointer-events-none absolute left-3 top-3 md:left-5 md:top-5">
-          <Title>Pendulum</Title>
+          <Title syllabus="pendulum">Pendulum</Title>
           <p className="mt-3 text-sm text-haze">Pull the bob and let go</p>
         </div>
       </div>

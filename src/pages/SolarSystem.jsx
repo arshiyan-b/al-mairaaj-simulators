@@ -89,7 +89,7 @@ export default function SolarSystem() {
       </SimCanvas>
 
       <div className="pointer-events-none absolute left-3 top-3 z-20 md:left-5 md:top-5">
-        <Title>Solar System</Title>
+        <Title syllabus="solar">Solar System</Title>
         <p className="mt-3 text-sm text-haze">
           <span ref={years} className="font-semibold tabular-nums text-mist">0.0</span> Earth years passed
         </p>

@@ -171,7 +171,7 @@ export default function PeriodicTable() {
     <div className="min-h-[100dvh]">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-4 px-3 py-3 md:px-5 md:py-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Title>Periodic Table</Title>
+          <Title syllabus="periodic">Periodic Table</Title>
           <div className="flex w-full gap-2 sm:w-auto">
             <label className="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-xl bg-black/30 px-3 focus-within:ring-2 focus-within:ring-marigold sm:w-60">
               <Search className="h-4 w-4 flex-shrink-0 text-haze" />

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import SimCanvas from "../ui/SimCanvas";
 import LabPage, { Facts } from "../ui/LabPage";
-import Syllabus from "../ui/Syllabus";
 import { Segmented, Slider } from "../ui/controls";
 import Scene, { RAY_COLOURS } from "../simulators/lenses/Scene";
 import { OBJECT, describe } from "../simulators/lenses/optics";
@@ -29,12 +28,6 @@ const FIXES = {
   long: "The converging lens starts bringing the light together, so the eye can finish the job on the retina.",
 };
 
-const SYLLABUS = [
-  { level: "O Level", code: "5054", ref: "3.2.3 points 1 and 2", text: "What converging and diverging lenses do to a parallel beam. Focal length, principal axis and principal focus." },
-  { level: "O Level", code: "5054", ref: "3.2.3 points 3 to 5", text: "Ray diagrams for real and virtual images, linear magnification, and the magnifying glass." },
-  { level: "O Level", code: "5054", ref: "3.2.3 points 6 and 7", text: "Normal, short-sighted and long-sighted eyes, and correcting them with lenses." },
-];
-
 export default function Lenses() {
   const [lens, setLens] = useState("convex");
   const [mode, setMode] = useState("image");
@@ -52,6 +45,7 @@ export default function Lenses() {
 
   return (
     <LabPage
+      syllabus="lenses"
       title="Convex and Concave Lenses"
       hint={{ image: "Drag the candle along the bench.", beam: "Drag to look from another angle.", eye: "" }[mode]}
       scene={
@@ -146,8 +140,6 @@ export default function Lenses() {
           <p className="mt-4 text-xs leading-relaxed text-haze">The eye is drawn as a simple model, not to scale with the lens.</p>
         </>
       )}
-
-      <Syllabus items={SYLLABUS} note="Lenses aren't in the Cambridge AS and A Level Physics syllabus (9702), so this simulator is for O Level. The syllabus asks you to find images by drawing ray diagrams; the lens formula isn't in it." />
     </LabPage>
   );
 }

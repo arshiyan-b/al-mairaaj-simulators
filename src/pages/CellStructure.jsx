@@ -47,7 +47,7 @@ export default function CellStructure() {
         />
 
         <div className="pointer-events-none absolute left-3 right-3 top-3 flex items-start justify-between gap-3 md:left-5 md:right-5 md:top-5">
-          <Title>Cell Structure Laboratory</Title>
+          <Title syllabus="cell">Cell Structure Laboratory</Title>
           {exploring && (
             <button onClick={() => setLabels(!labels)} aria-pressed={labels} className={`pointer-events-auto ${labels ? "btn-primary" : "btn-quiet !bg-abyss/80"} px-3 sm:px-4`}>
               <Tag className="h-4 w-4" />

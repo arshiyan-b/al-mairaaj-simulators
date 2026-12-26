@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import SimCanvas from "../ui/SimCanvas";
 import LabPage, { Facts } from "../ui/LabPage";
-import Syllabus from "../ui/Syllabus";
 import { Segmented, Slider } from "../ui/controls";
 import Scene, { setUp } from "../simulators/prism/Scene";
 import { GLASS, NAMES, SPREAD, colourOf, yellowIndex } from "../simulators/prism/optics";
@@ -11,12 +10,6 @@ const GLASSES = Object.entries(GLASS).map(([id, g]) => ({ id, label: g.label }))
 const deg = (r) => (r * 180) / Math.PI;
 const css = (nm) => `rgb(${colourOf(nm).map((c) => Math.round(c * 255)).join(" ")})`;
 const nameOf = (nm) => (nm >= 625 ? "Red" : nm >= 592 ? "Orange" : nm >= 568 ? "Yellow" : nm >= 500 ? "Green" : nm >= 455 ? "Blue" : nm >= 428 ? "Indigo" : "Violet");
-
-const SYLLABUS = [
-  { level: "O Level", code: "5054", ref: "3.2.4", text: "Dispersion of white light by a glass prism, and the seven colours in order of frequency and wavelength." },
-  { level: "O Level", code: "5054", ref: "3.2.2", text: "Refraction, refractive index as sin i ÷ sin r, critical angle, total internal reflection, and n = 1 ÷ sin c." },
-  { level: "AS Level", code: "9702", ref: "7.4", text: "Visible light covers wavelengths of about 400 to 700 nm in free space, and every colour travels at the same speed there." },
-];
 
 export default function Prism() {
   const [mode, setMode] = useState("split");
@@ -39,6 +32,7 @@ export default function Prism() {
 
   return (
     <LabPage
+      syllabus="prism"
       title="Prism"
       hint="Drag to look around. Pinch or scroll to zoom."
       scene={
@@ -112,8 +106,6 @@ export default function Prism() {
           <tfoot><tr><td colSpan={3} className="pt-2 text-xs leading-relaxed text-haze">Red has the longest wavelength and lowest frequency; violet the shortest wavelength and highest frequency. Values are typical, as the colours blend into each other.</td></tr></tfoot>
         </table>
       )}
-
-      <Syllabus items={SYLLABUS} note="Prisms and refraction aren't in the AS and A Level Physics syllabus (9702). At AS Level, light is split with a diffraction grating instead (8.4)." />
     </LabPage>
   );
 }

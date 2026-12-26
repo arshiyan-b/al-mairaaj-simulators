@@ -5,13 +5,13 @@ import { Title } from "./controls";
  * A 3D scene with its controls beside it. On phones the scene stays pinned
  * at the top while the controls scroll underneath.
  */
-export default function LabPage({ title, hint, scene, overlay, children }) {
+export default function LabPage({ title, syllabus, hint, scene, overlay, children }) {
   return (
     <div className="relative w-full lg:h-[100dvh] lg:overflow-hidden">
       <div className="sticky top-0 z-10 h-[46dvh] w-full overflow-hidden lg:absolute lg:inset-0 lg:h-full">
         {scene}
-        <div className="pointer-events-none absolute left-3 top-3 md:left-5 md:top-5">
-          <Title>{title}</Title>
+        <div className="pointer-events-none absolute left-3 right-3 top-3 md:left-5 md:top-5">
+          <Title syllabus={syllabus}>{title}</Title>
           {hint && <p className="mt-3 hidden max-w-xs text-sm text-haze sm:block">{hint}</p>}
         </div>
         {overlay && <div className="pointer-events-none absolute inset-x-3 bottom-3 lg:bottom-5 lg:left-5 lg:right-[400px]">{overlay}</div>}
