@@ -302,4 +302,34 @@ export const SYLLABUS = {
     ] },
     "pearson-a": { note: `${NEW_IAL} It doesn't name optical discs.`, points: [["Unit 1, Topic 1: Computer systems", "1.1.6 (d)", "The memory hierarchy, with secondary storage for keeping data long term."]] },
   } },
+
+  topology: { subject: "Computer Science", at: {
+    "caie-o": { none: "Network topologies aren't in this syllabus.", points: [
+      ["Chapter 2: Data transmission", "2.1, points 1 to 3", "Splitting data into packets, and sending them by packet switching."],
+      [HARDWARE, "3.4, points 1 and 4", "The network interface card and the router."],
+    ] },
+    "caie-igcse": { none: "Network topologies aren't in this syllabus.", points: [
+      ["Chapter 2: Data transmission", "2.1, point 1 (a) to (c)", "Splitting data into packets, and sending them by packet switching."],
+      [HARDWARE, "3.4, points 1 and 4", "The network interface card and the router."],
+    ] },
+    "caie-a": { note: `This syllabus names bus, star, mesh and hybrid, so ring is extra. ${NO_BULLET_NUMBERS}`, points: [
+      ["Chapter 2: Communication", "2.1, bullet 4", "Bus, star and mesh topologies: how packets travel between two devices, and choosing one for a situation."],
+      ["Chapter 2: Communication", "2.1, bullet 7", "The hardware of a local network, including the switch."],
+      ["Chapter 2: Communication", "2.1, bullet 9", "Collisions, and how CSMA/CD deals with them. Choose Bus, then Two devices send at once."],
+    ] },
+    ssc: { note: "This syllabus also includes the tree topology, which isn't in the simulator.", points: [
+      ["Topic 1: The Computer System (Grade IX)", "1.9.4", "The structure, function, advantages and disadvantages of bus, ring, star and mesh."],
+      ["Topic 1: The Computer System (Grade IX)", "1.8.1", "Communication devices, including the switch."],
+    ] },
+    hssc: { note: "This syllabus also includes tree and hybrid topologies, which aren't in the simulator.", points: [
+      ["Topic 1: Computing Systems (Grade XI)", "1.5.1 and 1.5.2", "What a topology is, with bus, ring, star and mesh."],
+      ["Topic 1: Computing Systems (Grade XI)", "1.5.3", "Their advantages, disadvantages and uses. See the Compare tab."],
+      ["Topic 1: Computing Systems (Grade XI)", "1.5.4", "How reliable each one is, and how well it grows. See the Break it and Compare tabs."],
+    ] },
+    "pearson-igcse": { points: [
+      ["Topic 5: Communication and the internet", "5.1.7", "The characteristics of bus, ring, star and mesh topologies."],
+      ["Topic 5: Communication and the internet", "5.1.6", "Sending data as packets."],
+    ] },
+    "pearson-a": { none: "Network topologies aren't in this syllabus.", points: [["Unit 1, Topic 3: Encryption and networks", "3.1.1", "The components of a network, including the switch and transmission media."]] },
+  } },
 };

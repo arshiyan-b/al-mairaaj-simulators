@@ -59,6 +59,14 @@ export const SIMULATOR_LIST = [
     Component: lazy(() => import("./pages/OpticalStorage")),
   },
   {
+    uuid: "fe3ccefc-7dd4-4c80-b233-48a28a5ba205",
+    title: "Network Topologies",
+    subject: "Computer Science",
+    blurb: "Send messages across bus, ring, star and mesh networks, then break them.",
+    thumb: "/thumbs/network-topologies.webp",
+    Component: lazy(() => import("./pages/NetworkTopologies")),
+  },
+  {
     uuid: "77793358-669c-4b60-9045-b710924dc65b",
     title: "Convex and Concave Lenses",
     subject: "Physics",
