@@ -1,4 +1,4 @@
--- Publishes the four simulators for students and teachers.
+-- Publishes the first four simulators for students and teachers.
 -- Run on the main Al Mairaaj database AFTER deploying simulators.almairaaj.com.
 
 -- 1. Check first: this should return 4 rows, each with the right subject_id.
@@ -14,7 +14,12 @@ WHERE uuid IN (
 -- 2. Publish.
 UPDATE simulators
 SET status = 'published',
-    page_path = CONCAT('https://simulators.almairaaj.com/', uuid),
+    page_path = CONCAT('https://simulators.almairaaj.com/', CASE uuid
+      WHEN '355fda60-acdc-11f1-8cc0-842afd7f38b4' THEN 'solar-system'
+      WHEN 'b7accae3-a806-46f3-be44-99061ee4178c' THEN 'cell-structure'
+      WHEN '355fd863-acdc-11f1-8cc0-842afd7f38b4' THEN 'periodic-table'
+      WHEN '47f6a2e6-eb57-4cf4-876c-3b1428cef091' THEN 'pendulum'
+    END),
     thumbnail = CONCAT('https://simulators.almairaaj.com/thumbs/', CASE uuid
       WHEN '355fda60-acdc-11f1-8cc0-842afd7f38b4' THEN 'solar-system.webp'
       WHEN 'b7accae3-a806-46f3-be44-99061ee4178c' THEN 'cell-structure.webp'

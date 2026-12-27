@@ -1,11 +1,11 @@
 import React, { Suspense, useEffect } from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useParams } from "react-router-dom";
 import "./index.css";
 
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import SIMULATORS from "./simulatorRegistry";
+import { findSimulator } from "./simulatorRegistry";
 
 function Loading() {
   return (
@@ -16,8 +16,8 @@ function Loading() {
 }
 
 function SimulatorRoute() {
-  const { uuid } = useParams();
-  const sim = SIMULATORS[uuid];
+  const { address } = useParams();
+  const sim = findSimulator(address);
 
   useEffect(() => {
     if (!sim) return;
@@ -27,7 +27,9 @@ function SimulatorRoute() {
     };
   }, [sim]);
 
-  return sim ? <sim.Component /> : <NotFound />;
+  if (!sim) return <NotFound />;
+  if (address !== sim.slug) return <Navigate to={`/${sim.slug}`} replace />;
+  return <sim.Component />;
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(
@@ -36,7 +38,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/:uuid" element={<SimulatorRoute />} />
+          <Route path="/:address" element={<SimulatorRoute />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

@@ -10,8 +10,8 @@ export default function Home() {
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {SIMULATOR_LIST.map((sim) => (
-          <li key={sim.uuid}>
-            <Link to={`/${sim.uuid}`} className="group block overflow-hidden rounded-2xl bg-[#07292a] ring-1 ring-white/10 hover:ring-marigold">
+          <li key={sim.slug}>
+            <Link to={`/${sim.slug}`} className="group block overflow-hidden rounded-2xl bg-[#07292a] ring-1 ring-white/10 hover:ring-marigold">
               <img src={sim.thumb} alt="" width="960" height="540" loading="lazy" className="aspect-[16/9] w-full object-cover" />
               <div className="p-5">
                 <h2 className="text-xl font-semibold">{sim.title}</h2>
